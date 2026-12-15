@@ -1,0 +1,16 @@
+{
+  "bots": [
+    { "name": "dependabot[bot]", "reason": "Automated dependency update bot (GitHub)" },
+    { "name": "dependabot-preview[bot]", "reason": "Automated dependency update bot (legacy Dependabot)" },
+    { "name": "renovate[bot]", "reason": "Automated dependency update bot (Renovate)" },
+    { "name": "github-actions[bot]", "reason": "GitHub Actions automation" },
+    { "name": "github-advanced-security[bot]", "reason": "GitHub Advanced Security automation" },
+    { "name": "greenkeeper[bot]", "reason": "Automated dependency update bot (Greenkeeper, legacy)" },
+    { "name": "snyk-bot", "reason": "Automated security update bot (Snyk)" },
+    { "name": "imgbot[bot]", "reason": "Automated image optimization bot" },
+    { "name": "allcontributors[bot]", "reason": "Automated contributor acknowledgement bot" },
+    { "name": "mergify[bot]", "reason": "Automated merge bot" },
+    { "name": "coderabbitai[bot]", "reason": "Automated code review bot" },
+    { "name": "khulnasoft-bot", "reason": "KhulnaSoft organization automation bot" }
+  ]
+}

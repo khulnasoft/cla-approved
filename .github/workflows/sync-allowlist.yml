@@ -1,0 +1,46 @@
+name: Sync CLA bot allowlist
+
+on:
+  push:
+    branches: [main]
+    paths:
+      - 'cla-approved-bots.json'
+      - 'cla-approved-bots.yml'
+      - 'scripts/sync-allowlist.py'
+      - '.github/workflows/sync-allowlist.yml'
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  sync:
+    runs-on: ubuntu-latest
+    if: ${{ vars.CLA_ORG != '' || vars.CLA_REPOS != '' }}
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: '3.x'
+
+      - name: Install dependencies
+        run: pip install pymongo
+
+      - name: Sync allowlist to CLA Assistant
+        env:
+          MONGODB_URI: ${{ secrets.MONGODB_URI }}
+        run: |
+          ARGS=""
+          if [ -n "${{ vars.CLA_ORG }}" ]; then
+            for org in $(echo "${{ vars.CLA_ORG }}" | tr ',' ' '); do
+              ARGS="$ARGS --org $org"
+            done
+          fi
+          if [ -n "${{ vars.CLA_REPOS }}" ]; then
+            for repo in $(echo "${{ vars.CLA_REPOS }}" | tr ',' ' '); do
+              ARGS="$ARGS --repo $repo"
+            done
+          fi
+          python3 scripts/sync-allowlist.py --bots-file cla-approved-bots.json $ARGS
